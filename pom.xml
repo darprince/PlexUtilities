@@ -140,9 +140,6 @@
 				<configuration>
 					<source>1.8</source>
 					<target>1.8</target>
-					<compilerArgs>
-						<arg>-proc:full</arg>
-					</compilerArgs>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -173,4 +170,27 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<!-- JDK 23 disables implicit annotation processing; JDK 8 rejects -proc:full. -->
+	<profiles>
+		<profile>
+			<id>enable-annotation-processing-on-jdk-23-plus</id>
+			<activation>
+				<jdk>[23,)</jdk>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-compiler-plugin</artifactId>
+						<configuration>
+							<compilerArgs>
+								<arg>-proc:full</arg>
+							</compilerArgs>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>
