@@ -10,12 +10,12 @@ import org.apache.commons.lang3.StringEscapeUtils;
 import org.eclipse.jdt.annotation.NonNull;
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.common.CommonUtilities;
 
 public class MetaData {
 
-    private static final Logger LOG = Logging.getLogger(MetaData.class);
+    private static final Logger LOG = LoggerFactory.getLogger(MetaData.class);
 
     public static void main(String[] args) throws UnsupportedEncodingException {
         final String original = "Partner’s Retreat";

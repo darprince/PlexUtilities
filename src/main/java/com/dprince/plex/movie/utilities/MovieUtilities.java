@@ -6,11 +6,11 @@ import java.io.File;
 
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 
 public class MovieUtilities {
 
-    private static final Logger LOG = Logging.getLogger(MovieUtilities.class);
+    private static final Logger LOG = LoggerFactory.getLogger(MovieUtilities.class);
 
     /**
      * Sets the metadata for the title, audiotrack title and videotrack title of

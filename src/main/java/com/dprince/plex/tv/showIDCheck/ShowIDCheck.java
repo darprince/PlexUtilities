@@ -19,7 +19,7 @@ import javax.swing.JOptionPane;
 
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.sdf.ShowFolderDataUtilities;
 import com.dprince.plex.settings.PlexSettings;
@@ -34,7 +34,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 public class ShowIDCheck {
     // http://thetvdb.com/banners/posters/81189-10.jpg
 
-    private static final Logger LOG = Logging.getLogger(ShowIDCheck.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ShowIDCheck.class);
 
     final static int YES = 0;
     final static int NO = 1;

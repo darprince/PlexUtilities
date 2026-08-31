@@ -15,7 +15,7 @@ import javax.net.ssl.HttpsURLConnection;
 
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -26,7 +26,7 @@ import com.google.gson.JsonParser;
  */
 public class Authorization {
 
-    private static final Logger LOG = Logging.getLogger(Authorization.class);
+    private static final Logger LOG = LoggerFactory.getLogger(Authorization.class);
 
     private static final String APIKEY = "{\"apikey\":\"B373D959A972D282\",\"username\":\"darprince\",\"userkey\":\"81674296C20B9CA1\"}";
 

@@ -14,7 +14,7 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.settings.PlexSettings;
 import com.dprince.plex.tv.api.thetvdb.TheTvDbLookup;
@@ -32,7 +32,7 @@ import com.dprince.plex.types.tvdb.show.ShowFolderData;
  */
 public class ParseFileName {
 
-    private static final Logger LOG = Logging.getLogger(ParseFileName.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ParseFileName.class);
 
     private static boolean debug;
 

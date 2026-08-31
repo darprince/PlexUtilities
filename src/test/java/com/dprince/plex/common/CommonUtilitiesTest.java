@@ -9,6 +9,7 @@ import static org.junit.Assert.assertTrue;
 import java.io.File;
 
 import org.junit.Test;
+import org.junit.Ignore;
 
 import com.dprince.plex.types.tvdb.episode.EpisodeData;
 
@@ -17,6 +18,7 @@ public class CommonUtilitiesTest {
     private static final String TEST_FILE = "atlanta.110-yestv.mkv";
 
     @Test
+    @Ignore("Requires the Windows PlexTestFiles network-share fixture")
     public void renameFile_Test() throws Exception {
         final File sourceFile = new File(PLEX_TEST_FILES + TEST_FILE);
         final File destinationFile = new File(PLEX_RECYCLE + TEST_FILE);

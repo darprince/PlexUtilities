@@ -17,13 +17,13 @@ import java.util.List;
 import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import com.dprince.logger.Logging;
 import com.dprince.plex.types.tvdb.episode.EpisodeData;
 
 public class CommonUtilities {
 
-    private static final Logger LOG = Logging.getLogger(CommonUtilities.class);
+    private static final Logger LOG = LoggerFactory.getLogger(CommonUtilities.class);
 
     public static void main(String[] args) {
         final String extension = getExtension("c:\\jlkjl.jfldjfl.fjdlkasj.avi");

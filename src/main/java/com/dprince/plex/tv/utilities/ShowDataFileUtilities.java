@@ -8,7 +8,7 @@ import java.nio.file.Paths;
 import org.eclipse.jdt.annotation.NonNull;
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.settings.PlexSettings;
 import com.dprince.plex.tv.api.thetvdb.TheTvDbLookup;
 import com.dprince.plex.types.tvdb.show.ShowFolderData;
@@ -16,7 +16,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ShowDataFileUtilities {
 
-    private static final Logger LOG = Logging.getLogger(ShowDataFileUtilities.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ShowDataFileUtilities.class);
 
     /**
      * Reads in a shows folder data and returns a ShowFolderData object.
