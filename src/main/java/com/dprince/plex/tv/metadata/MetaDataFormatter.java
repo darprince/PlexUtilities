@@ -22,7 +22,7 @@ import com.coremedia.iso.boxes.MetaBox;
 import com.coremedia.iso.boxes.MovieBox;
 import com.coremedia.iso.boxes.UserDataBox;
 import com.coremedia.iso.boxes.apple.AppleItemListBox;
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.googlecode.mp4parser.boxes.apple.AppleCommentBox;
 import com.googlecode.mp4parser.boxes.apple.AppleNameBox;
 import com.googlecode.mp4parser.util.Path;
@@ -32,7 +32,7 @@ import com.googlecode.mp4parser.util.Path;
  */
 public class MetaDataFormatter {
 
-    private static final Logger LOG = Logging.getLogger(MetaDataFormatter.class);
+    private static final Logger LOG = LoggerFactory.getLogger(MetaDataFormatter.class);
 
     public static void main(String[] args) throws IOException {
         final String filePath = args[0];

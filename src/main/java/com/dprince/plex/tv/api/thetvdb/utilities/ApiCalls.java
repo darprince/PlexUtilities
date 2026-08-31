@@ -10,7 +10,7 @@ import javax.net.ssl.HttpsURLConnection;
 import org.eclipse.jdt.annotation.NonNull;
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.tv.api.thetvdb.TheTvDbLookup;
 import com.dprince.plex.tv.api.thetvdb.auth.Authorization;
 
@@ -21,7 +21,7 @@ import com.dprince.plex.tv.api.thetvdb.auth.Authorization;
  */
 public class ApiCalls {
 
-    private static final Logger LOG = Logging.getLogger(ApiCalls.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ApiCalls.class);
 
     private final static String HOST = "https://api.thetvdb.com";
 

@@ -18,7 +18,7 @@ import org.eclipse.jdt.annotation.NonNull;
 import org.eclipse.jdt.annotation.Nullable;
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.sdf.ShowFolderDataUtilities;
 import com.dprince.plex.tv.api.thetvdb.utilities.ApiCalls;
@@ -44,7 +44,7 @@ import com.google.gson.JsonParser;
  */
 public class TheTvDbLookup {
 
-    private static final Logger LOG = Logging.getLogger(TheTvDbLookup.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TheTvDbLookup.class);
 
     public static final List<String> failedShowList = new ArrayList<>();
 

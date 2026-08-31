@@ -1,6 +1,10 @@
 package com.dprince.plex.settings;
 
 public class PlexSettings {
+    public static final String MEDIA_INFO_LOCATION = "C:\\Users\\Darren\\Dropbox\\MediaInfo\\MediaInfo.exe";
+    public static final int MEDIA_INFO_MINIMUM_OUTPUT_CHARACTERS = 200;
+    public static final long MEDIA_INFO_TIMEOUT_MILLIS = 30000L;
+    public static final String INVALID_MEDIA_FILE_SUFFIX = ".invalid";
     public static final String MKVPROPEDIT_LOCATION = "//Desktop-downloads/TVShowRenamer/mkvpropedit.exe";
     public static final String FOLDERS_FILE_LOCATION = "//DESKTOP-DOWNLOADS/TVShowRenamer/folders.txt";
     public static final String PARSER_LOCATION = "//DESKTOP-DOWNLOADS/TVShowRenamer/parser.jar";

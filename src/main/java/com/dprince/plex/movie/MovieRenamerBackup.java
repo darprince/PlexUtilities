@@ -21,14 +21,14 @@ import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.movie.utilities.MovieUtilities;
 import com.dprince.plex.settings.PlexSettings;
 
 public class MovieRenamerBackup {
 
-    private static final Logger LOG = Logging.getLogger(MovieRenamerBackup.class);
+    private static final Logger LOG = LoggerFactory.getLogger(MovieRenamerBackup.class);
 
     private static final String EXTENSIONS_TO_DELETE = "nfo|txt|jpg|png|exe";
     private static final String SUB_EXTENSIONS = "srt|sub|idx";

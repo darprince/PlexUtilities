@@ -11,13 +11,13 @@ import java.io.IOException;
 import org.eclipse.jdt.annotation.NonNull;
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.tv.types.TvShow;
 
 public class TvShowUtilities {
 
-    private static final Logger LOG = Logging.getLogger(TvShowUtilities.class);
+    private static final Logger LOG = LoggerFactory.getLogger(TvShowUtilities.class);
 
     /**
      * Extracts all video files from Completed sub-directories to Completed that

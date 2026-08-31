@@ -14,13 +14,13 @@ import org.apache.commons.lang3.text.WordUtils;
 import org.eclipse.jdt.annotation.NonNull;
 import org.slf4j.Logger;
 
-import com.dprince.logger.Logging;
+import org.slf4j.LoggerFactory;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.tv.types.TvShow;
 
 public class ShowFolderUtilities {
 
-    private static final Logger LOG = Logging.getLogger(ShowFolderUtilities.class);
+    private static final Logger LOG = LoggerFactory.getLogger(ShowFolderUtilities.class);
 
     /**
      * Determines the drive that the show is located on.
