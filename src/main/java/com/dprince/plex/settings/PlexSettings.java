@@ -1,15 +1,15 @@
 package com.dprince.plex.settings;
 
 public class PlexSettings {
-    public static final String MKVPROPEDIT_LOCATION = "//Desktop-downloa/TVShowRenamer/mkvpropedit.exe";
-    public static final String FOLDERS_FILE_LOCATION = "//DESKTOP-DOWNLOA/TVShowRenamer/folders.txt";
-    public static final String PARSER_LOCATION = "//DESKTOP-DOWNLOA/TVShowRenamer/parser.jar";
+    public static final String MKVPROPEDIT_LOCATION = "//Desktop-downloads/TVShowRenamer/mkvpropedit.exe";
+    public static final String FOLDERS_FILE_LOCATION = "//DESKTOP-DOWNLOADS/TVShowRenamer/folders.txt";
+    public static final String PARSER_LOCATION = "//DESKTOP-DOWNLOADS/TVShowRenamer/parser.jar";
 
     public static final String BASIC_REGEX = "(.*?)([\\d]{4})?[\\.](?:(?:[sS]{1}([\\d]{2,4})[eE]{1}([\\d]{2,3}))|([\\d]{1})[ofx]{1,2}([\\d]{1,2})|[pP]{1}art[\\.]?([\\d]{1,2})|[0]{0,1}([\\d]{1})([\\d]{2})[\\.-]{1}).*(mkv|mp4|avi|mpg|m4v|flv){1}";
     public static final String REGEX_FORMATTED_FILENAME = "(^[^-]*)[ -]{1,3}[sS]{1}([0-9]{2,4})[eE]{1}([0-9]{2,3}).*(mkv|mp4|avi|mpg|m4v|flv){1}";
 
-    public static final String TV_AE = "tv a-f";
-    public static final String TV_FL = "tv g-l";
+    public static final String TV_AE = "tv a-g";
+    public static final String TV_FL = "tv h-l";
     public static final String TV_MS = "tv m-s";
     public static final String TV_TZ = "tv t-z";
     public static final String KIDS_TV = "Kids Tv";
@@ -30,9 +30,9 @@ public class PlexSettings {
     };
 
     public static final String PLEX_PREFIX = "//Desktop-plex\\";
-    public static final String DOWNLOADS_PREFIX = "//Desktop-downloa\\";
-    public static final String DOWNLOADS_DIRECTORY = "//Desktop-Downloa\\Completed";
-    public static final String PLEX_LOGS = "//Desktop-downloa\\PlexLogs";
+    public static final String DOWNLOADS_PREFIX = "//Desktop-downloads\\";
+    public static final String DOWNLOADS_DIRECTORY = "//Desktop-Downloads\\Completed";
+    public static final String PLEX_LOGS = "//Desktop-downloads\\PlexLogs";
 
     public static final String FILES_TO_IGNORE = "rarbg.com.mp4|rarbg.com.avi|rarbg.mp4|rarbg.avi|readme";
 

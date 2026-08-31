@@ -18,12 +18,12 @@ import com.dprince.logger.Logging;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.settings.PlexSettings;
 import com.dprince.plex.tv.api.thetvdb.TheTvDbLookup;
-import com.dprince.plex.tv.api.thetvdb.types.episode.EpisodeData;
-import com.dprince.plex.tv.api.thetvdb.types.season.SeasonData;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowFolderData;
 import com.dprince.plex.tv.showIDCheck.ShowIDCheck;
 import com.dprince.plex.tv.types.AwkwardTvShows;
 import com.dprince.plex.tv.types.TvShow;
+import com.dprince.plex.types.tvdb.episode.EpisodeData;
+import com.dprince.plex.types.tvdb.season.SeasonData;
+import com.dprince.plex.types.tvdb.show.ShowFolderData;
 
 /**
  * Takes a raw filename and builds a {@link TvShow}.
@@ -53,8 +53,13 @@ public class ParseFileName {
         filename = filename.toLowerCase().replaceAll("room.104", "room");
         filename = filename.toLowerCase().replaceAll("the.100", "the");
 
+        final String filenameDateReplaced = filename.replaceAll("[0-9]4", "");
+
         final Pattern pattern = Pattern.compile(BASIC_REGEX);
         final Matcher matcher = pattern.matcher(filename);
+
+        final Pattern pattern2 = Pattern.compile(BASIC_REGEX);
+        final Matcher matcher2 = pattern2.matcher(filenameDateReplaced);
 
         final Pattern patternFormatted = Pattern.compile(REGEX_FORMATTED_FILENAME);
         final Matcher matcherFormatted = patternFormatted.matcher(filename);
@@ -62,6 +67,10 @@ public class ParseFileName {
         TvShow tvShow = null;
         if (matcher.find()) {
             tvShow = matcherOneFound(matcher, filename, originalFilepath, createShowFolder);
+            if (tvShow == null && matcher2.find()) {
+                tvShow = matcherOneFound(matcherFormatted, filenameDateReplaced, originalFilepath,
+                        createShowFolder);
+            }
         } else if (matcherFormatted.find()) {
             tvShow = matcherTwoFound(matcherFormatted, filename, originalFilepath,
                     createShowFolder);
@@ -98,6 +107,9 @@ public class ParseFileName {
             episodeNumber = CommonUtilities.padString(matcher.group(7));
         }
         extension = matcher.group(10);
+        if (debug) {
+            System.out.println("Matcher1 SeasonEpisode: " + seasonNumber + episodeNumber);
+        }
 
         return createTvShow(orginalFilepath, filename, rawShowName, seasonNumber, episodeNumber,
                 extension, createShowFolder);

@@ -4,7 +4,6 @@ import static com.dprince.plex.settings.PlexSettings.DESKTOP_SHARED_DIRECTORIES;
 import static com.dprince.plex.settings.PlexSettings.PLEX_PREFIX;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -21,20 +20,19 @@ import org.slf4j.Logger;
 
 import com.dprince.logger.Logging;
 import com.dprince.plex.common.CommonUtilities;
-import com.dprince.plex.tv.api.thetvdb.types.episode.EpisodeData;
-import com.dprince.plex.tv.api.thetvdb.types.episode.EpisodeNameResponse;
-import com.dprince.plex.tv.api.thetvdb.types.season.SeasonData;
-import com.dprince.plex.tv.api.thetvdb.types.season.SeasonResponse;
-import com.dprince.plex.tv.api.thetvdb.types.season.SeasonResponseData;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowData;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowFolderData;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowFolderData3;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowIdResponse;
+import com.dprince.plex.sdf.ShowFolderDataUtilities;
 import com.dprince.plex.tv.api.thetvdb.utilities.ApiCalls;
 import com.dprince.plex.tv.utilities.ShowDataFileUtilities;
 import com.dprince.plex.tv.utilities.ShowFolderUtilities;
+import com.dprince.plex.types.tvdb.episode.EpisodeData;
+import com.dprince.plex.types.tvdb.episode.EpisodeNameResponse;
+import com.dprince.plex.types.tvdb.season.SeasonData;
+import com.dprince.plex.types.tvdb.season.SeasonResponse;
+import com.dprince.plex.types.tvdb.season.SeasonResponseData;
+import com.dprince.plex.types.tvdb.show.ShowData;
+import com.dprince.plex.types.tvdb.show.ShowFolderData;
+import com.dprince.plex.types.tvdb.show.ShowIdResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -60,13 +58,6 @@ public class TheTvDbLookup {
     public final static String EPISODES_SEARCH_PREFIX = "/episodes/query?airedSeason=";
 
     public TheTvDbLookup() {
-    }
-
-    public static void main(String[] args) {
-        // final String showID = getShowID("breaking bad");
-        // getShowData();
-        getShowIdResponseFromShowTitle("Breaking Bad");
-        // System.out.println(getEpisodeName("breaking bad", "02", "04"));
     }
 
     /**
@@ -303,7 +294,7 @@ public class TheTvDbLookup {
 
         // outputs a list of all shows that failed to have a json file created.
         CommonUtilities.writeListToFile(failedShowList,
-                "//Desktop-downloa/Completed/FailedShowRetrieval.txt");
+                "//Desktop-downloads/Completed/FailedShowRetrieval.txt");
 
         return;
     }
@@ -450,7 +441,8 @@ public class TheTvDbLookup {
                 try {
                     final String createdShowFolder = ShowFolderUtilities
                             .createShowFolder(showFolder.getName());
-                    if (!writeShowDataToFile(new File(createdShowFolder), showFolderData)) {
+                    if (!ShowFolderDataUtilities.writeShowDataToFile(createdShowFolder,
+                            showFolderData)) {
                         LOG.info("Failed to write to ShowDataFolder for {}",
                                 showFolder.getName());
                     } else {
@@ -463,7 +455,8 @@ public class TheTvDbLookup {
 
             }
         } else {
-            if (!writeShowDataToFile(showFolder, showFolderData)) {
+            if (!ShowFolderDataUtilities.writeShowDataToFile(showFolder.getAbsolutePath(),
+                    showFolderData)) {
                 LOG.info("Failed to write to ShowDataFolder for {}", showFolder.getName());
             } else {
                 LOG.info("File written");
@@ -510,23 +503,12 @@ public class TheTvDbLookup {
      * @param showFolder
      * @param showFolderData
      */
-    public static boolean writeShowDataToFile(final File showFolder,
-            final ShowFolderData showFolderData) {
-        final Gson g = new Gson();
-        final String output = g.toJson(showFolderData);
 
-        final File showFolderDataFile = new File(showFolder.toString() + FILE_OUTPUT_NAME);
-
-        if (showFolderDataFile.exists()) {
-            showFolderDataFile.delete();
-        }
-
-        try (FileWriter file = new FileWriter(showFolder.toString() + FILE_OUTPUT_NAME)) {
-            file.write(output);
-        } catch (final IOException e) {
-            LOG.error("Failed to write show folder data for {}", showFolder.toString(), e);
-            return false;
-        }
-        return true;
+    public static void main(String[] args) {
+        // final String showID = getShowID("breaking bad");
+        // getShowData();
+        getShowIdResponseFromShowTitle("Breaking Bad");
+        // System.out.println(getEpisodeName("breaking bad", "02", "04"));
     }
+
 }

@@ -9,8 +9,6 @@ import javax.swing.JOptionPane;
 import com.dprince.plex.common.CommonUtilities;
 import com.dprince.plex.movie.MovieRenamer;
 import com.dprince.plex.tv.api.thetvdb.TheTvDbLookup;
-import com.dprince.plex.tv.metadata.MetaData;
-import com.dprince.plex.tv.missingepisodecheck.MissingEpisodeCheck;
 import com.dprince.plex.tv.showIDCheck.ShowIDCheck;
 import com.dprince.plex.tv.types.TvShow;
 import com.dprince.plex.tv.utilities.ParseFileName;
@@ -20,6 +18,8 @@ import com.dprince.plex.tv.utilities.TvShowUtilities;
 public class PlexUtilities {
 
     public static void main(String[] args) throws InterruptedException, IOException {
+        // args = new String[] { "parseFolder",
+        // "foldername/swamp.thing.2024.s01e02.blah.mp4" };
         if (args.length <= 0) {
             System.out.println("No arguments provided.");
             System.exit(0);
@@ -31,7 +31,7 @@ public class PlexUtilities {
         }
 
         final String function = args[0];
-
+        System.out.println("Function called: " + function);
         switch (function) {
             case ("tvShowRename"):
                 System.out.println("Renaming function called");
@@ -57,6 +57,7 @@ public class PlexUtilities {
                         metaDataEditTvShow.getDestinationFilepath());
                 return;
             case ("parseFolder"):
+                System.out.println("Parser Folder");
                 ParseNewlyDownloaded.parseFolder(args[1]);
                 return;
             case ("extractTvFiles"):
@@ -86,15 +87,8 @@ public class PlexUtilities {
                         "What is the showID?", "");
                 TheTvDbLookup.createShowDataJSONForShow(new File(args[1]), result.toString());
                 return;
-            case ("setMissingEpisodeCheck"):
-                final File file = new File(args[1]);
-                MissingEpisodeCheck.setMissingEpisodeCheckToFalse(file);
-                return;
             case ("refreshData"):
                 ShowIDCheck.refreshData(args[1]);
-                return;
-            case ("getMissingEpisodes"):
-                MissingEpisodeCheck.getMissingEpisodes();
                 return;
             default:
                 System.exit(0);

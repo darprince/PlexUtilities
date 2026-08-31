@@ -14,11 +14,11 @@ public class SharedResourcesTest {
 
     private static final String NEW_TITLE = "New Title";
     private static final String EMPIRE_TITLE_META = "RARBG.COM - Empire.S03E02.WEB-DL.x264-RARBG";
-    private static final String EMPIRE_FILEPATH = "\\\\DESKTOP-downloa\\TVShowRenamer\\Empire.mp4";
+    private static final String EMPIRE_FILEPATH = "\\\\DESKTOP-downloads\\TVShowRenamer\\Empire.mp4";
     private static final String STAR_TREK_TITLE_META = "Star.Trek.Beyond.2016.1080p.WEB-DL.DD5.1.H264-FGT";
     private static final String STAR_TREK_TITLE = "Star Trek Beyond";
-    private static final String STAR_TREK_FILEPATH = "\\\\DESKTOP-downloa\\TVShowRenamer\\Star.mkv";
-    private static final String TESTER = "\\\\DESKTOP-downloa\\Completed\\Criminal.Minds.S12E03.WEB-DL.x264-RARBG.mp4";
+    private static final String STAR_TREK_FILEPATH = "\\\\DESKTOP-downloads\\TVShowRenamer\\Star.mkv";
+    private static final String TESTER = "\\\\DESKTOP-downloads\\Completed\\Criminal.Minds.S12E03.WEB-DL.x264-RARBG.mp4";
 
     @Test
     @Ignore

@@ -21,13 +21,14 @@ import org.slf4j.Logger;
 
 import com.dprince.logger.Logging;
 import com.dprince.plex.common.CommonUtilities;
+import com.dprince.plex.sdf.ShowFolderDataUtilities;
 import com.dprince.plex.settings.PlexSettings;
 import com.dprince.plex.tv.api.thetvdb.TheTvDbLookup;
-import com.dprince.plex.tv.api.thetvdb.types.season.SeasonData;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowData;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowFolderData;
 import com.dprince.plex.tv.utilities.ShowDataFileUtilities;
 import com.dprince.plex.tv.utilities.ShowFolderUtilities;
+import com.dprince.plex.types.tvdb.season.SeasonData;
+import com.dprince.plex.types.tvdb.show.ShowData;
+import com.dprince.plex.types.tvdb.show.ShowFolderData;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ShowIDCheck {
@@ -92,7 +93,8 @@ public class ShowIDCheck {
                 .setSeasonData(seasonData).setShowData(showData)
                 .setMissingEpisodeCheck(missingEpisodeCheck).build();
 
-        writeToShowDataToFile(showFolder, showFolderDataToWrite);
+        ShowFolderDataUtilities.writeShowDataToFile(showFolder.getAbsolutePath(),
+                showFolderDataToWrite);
     }
 
     public static void setCorrectIDtoTrue(File showFolder) {
@@ -100,11 +102,13 @@ public class ShowIDCheck {
         final ShowData showData = showFolderData.getShowData();
         final List<SeasonData> seasonData = showFolderData.getSeasonData();
         final boolean missingEpisodeCheck = showFolderData.getMissingEpisodeCheck();
-        final ShowFolderData showFolderDataToWrite = ShowFolderData.builder().setCorrectShowID(true)
+        final com.dprince.plex.types.tvdb.show.ShowFolderData showFolderDataToWrite = com.dprince.plex.types.tvdb.show.ShowFolderData
+                .builder().setCorrectShowID(true)
                 .setSeasonData(seasonData).setShowData(showData)
                 .setMissingEpisodeCheck(missingEpisodeCheck).build();
 
-        writeToShowDataToFile(showFolder, showFolderDataToWrite);
+        ShowFolderDataUtilities.writeShowDataToFile(showFolder.getAbsolutePath(),
+                showFolderDataToWrite);
     }
 
     private static ShowFolderData getShowFolderData(File showFolder) {
@@ -120,11 +124,6 @@ public class ShowIDCheck {
             e.printStackTrace();
         }
         return showFolderData;
-    }
-
-    private static void writeToShowDataToFile(File showFolder,
-            ShowFolderData showFolderDataToWrite) {
-        TheTvDbLookup.writeShowDataToFile(showFolder, showFolderDataToWrite);
     }
 
     public static void processShowIDs() {

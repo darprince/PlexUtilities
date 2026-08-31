@@ -15,6 +15,10 @@ import com.dprince.plex.tv.types.TvShow;
 
 public class ParseNewlyDownloaded {
 
+    public static void main(String[] args) {
+        parseFolder("X:\\Extraordinary.2023.S01.WEBRip.x264-ION10");
+    }
+
     public static void parseFolder(@NonNull final String folderPath) {
         System.out.println("FOLDER PATH: " + folderPath);
         System.out.println();

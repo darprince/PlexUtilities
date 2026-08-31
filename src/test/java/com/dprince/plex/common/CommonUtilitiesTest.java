@@ -10,7 +10,7 @@ import java.io.File;
 
 import org.junit.Test;
 
-import com.dprince.plex.tv.api.thetvdb.types.episode.EpisodeData;
+import com.dprince.plex.types.tvdb.episode.EpisodeData;
 
 public class CommonUtilitiesTest {
 

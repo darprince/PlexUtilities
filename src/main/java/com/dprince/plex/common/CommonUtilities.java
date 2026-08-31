@@ -19,7 +19,7 @@ import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.slf4j.Logger;
 
 import com.dprince.logger.Logging;
-import com.dprince.plex.tv.api.thetvdb.types.episode.EpisodeData;
+import com.dprince.plex.types.tvdb.episode.EpisodeData;
 
 public class CommonUtilities {
 
@@ -218,7 +218,7 @@ public class CommonUtilities {
     }
 
     /**
-     * Moves a file to the Plex recycle directory on Desktop-downloa
+     * Moves a file to the Plex recycle directory on Desktop-downloads
      *
      * @param filename
      *            the file to be recycled

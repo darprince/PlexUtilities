@@ -11,8 +11,7 @@ import org.slf4j.Logger;
 import com.dprince.logger.Logging;
 import com.dprince.plex.settings.PlexSettings;
 import com.dprince.plex.tv.api.thetvdb.TheTvDbLookup;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowFolderData;
-import com.dprince.plex.tv.api.thetvdb.types.show.ShowFolderData3;
+import com.dprince.plex.types.tvdb.show.ShowFolderData;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ShowDataFileUtilities {
